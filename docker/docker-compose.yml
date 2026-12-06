@@ -1,0 +1,19 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: nestjs-upload-localstack
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4567:4566"
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:-}
+      SERVICES: s3
+    volumes:
+      - ./localstack-init:/etc/localstack/init/ready.d
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:4567/_localstack/health || exit 1"] #4566
+
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
