@@ -33,7 +33,7 @@ export class UploadsController {
     )
     file: Express.Multer.File,
   ) {
-    const { key } = await this.uploadsService.upload(
+    const { key, url } = await this.uploadsService.upload(
       file.originalname,
       file.buffer,
       file.mimetype,
@@ -43,6 +43,7 @@ export class UploadsController {
       message: 'File uploaded successfully',
       fileName: file.originalname,
       key,
+      url,
     };
   }
 }

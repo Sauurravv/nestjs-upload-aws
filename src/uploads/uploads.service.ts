@@ -7,6 +7,7 @@ import { S3ConfigProvider } from '../config/s3.config.js';
 export class UploadsService {
   constructor(private readonly s3Config: S3ConfigProvider) {}
 
+
   async upload(fileName: string, file: Buffer, contentType?: string) {
     const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
     const key = `${randomUUID()}-${safeName}`;
@@ -20,6 +21,6 @@ export class UploadsService {
       }),
     );
 
-    return { key };
+    return { key, url: this.s3Config.getObjectUrl(key) };
   }
 }
