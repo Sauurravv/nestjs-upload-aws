@@ -130,17 +130,3 @@ nestjs-upload-aws/
 - **Large files:** uploads are buffered in memory. For files beyond a few MB, use presigned URLs so clients upload straight to S3, or stream with `@aws-sdk/lib-storage`.
 - **Authentication:** this example has none. Add an auth guard before exposing the endpoint publicly.
 
-## Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| `Configuration key "S3_BUCKET" does not exist` | `.env` is missing. Run `cp .env.example .env` from the project root and restart |
-| `Bind for 127.0.0.1:4566 failed: port is already allocated` | Another LocalStack container is running. Stop it with `docker stop <name>` |
-| `InvalidAccessKeyId` | The request went to real AWS. Make sure `S3_ENDPOINT` is set in `.env` and restart |
-| `NoSuchBucket` | The LocalStack container restarted and lost its data. Restart the app so it recreates the bucket |
-| `Namespace 'global.Express' has no exported member 'Multer'` | Run `npm i -D @types/multer` and add `"multer"` to `types` in `tsconfig.json` |
-| Env changes have no effect | `.env` is read once at startup. Restart the app |
-
-## License
-
-MIT
